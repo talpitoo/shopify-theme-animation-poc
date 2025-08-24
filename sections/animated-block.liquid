@@ -1,0 +1,72 @@
+{% schema %}
+{
+  "name": "Animated Hello Block",
+  "blocks": [
+    {
+      "type": "text_block",
+      "name": "Text Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Hello Animation"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Content",
+          "default": "This is an animated block!"
+        },
+        {
+          "type": "number",
+          "id": "anim_delay",
+          "label": "Animation Delay (ms)",
+          "default": 300
+        },
+        {
+          "type": "number",
+          "id": "anim_duration",
+          "label": "Animation Duration (ms)",
+          "default": 600
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Animated Hello Block",
+      "category": "Demo"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+.anim-block {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration) ease var(--delay),
+              transform var(--duration) ease var(--delay);
+}
+
+.anim-block.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+{% endstylesheet %}
+
+<div class="animated-section">
+  {% for block in section.blocks %}
+    <div
+      class="anim-block"
+      data-anim-settings='{
+        "delay": {{ block.settings.anim_delay }},
+        "duration": {{ block.settings.anim_duration }}
+      }'
+    >
+      <h2>{{ block.settings.title }}</h2>
+      <p>{{ block.settings.content }}</p>
+    </div>
+  {% endfor %}
+</div>
