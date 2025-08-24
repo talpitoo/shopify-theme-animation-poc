@@ -42,6 +42,20 @@ Preview this theme using Shopify CLI:
 shopify theme dev
 ```
 
+### Workflow, example commands
+
+```
+npm install -g @shopify/cli @shopify/theme
+shopify version
+shopify theme init my-theme
+cd my-theme
+shopify login
+shopify login --store talpitoo.myshopify.com
+shopify theme dev
+shopify theme dev --store talpitoo.myshopify.com
+shopify theme push --store talpitoo.myshopify.com 
+```
+
 ## Theme architecture
 
 ```bash
