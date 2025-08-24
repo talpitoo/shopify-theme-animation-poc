@@ -42,7 +42,12 @@ Preview this theme using Shopify CLI:
 shopify theme dev
 ```
 
-### Workflow, example commands
+### Workflow, example commands, getting started
+
+- [Create a theme](https://shopify.dev/docs/storefronts/themes/getting-started/create)
+- [Theme store requirements](https://shopify.dev/docs/storefronts/themes/store/requirements)
+- [Shopify Skeleton Theme/GitHub](https://github.com/shopify/skeleton-theme)
+
 
 ```
 npm install -g @shopify/cli @shopify/theme
